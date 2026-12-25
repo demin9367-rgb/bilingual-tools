@@ -1,0 +1,27 @@
+
+[
+  {
+    "name": "Canva",
+    "url": "https://www.canva.com/",
+    "description_zh": "免费在线设计海报、图片和简报。",
+    "description_ms": "Reka poster, gambar dan pembentangan secara dalam talian.",
+    "icon": "https://www.google.com/s2/favicons?domain=canva.com&sz=128",
+    "category": "设计工具"
+  },
+  {
+    "name": "Remove.bg",
+    "url": "https://www.remove.bg/",
+    "description_zh": "自动移除图片背景，方便制作透明背景图片。",
+    "description_ms": "Buang latar belakang gambar secara automatik untuk menghasilkan imej lutsinar.",
+    "icon": "https://www.google.com/s2/favicons?domain=remove.bg&sz=128",
+    "category": "图片工具"
+  },
+  {
+    "name": "Google Translate",
+    "url": "https://translate.google.com/",
+    "description_zh": "免费在线翻译文字、网页和不同语言。",
+    "description_ms": "Terjemah teks, laman web dan pelbagai bahasa secara percuma.",
+    "icon": "https://www.google.com/s2/favicons?domain=translate.google.com&sz=128",
+    "category": "翻译工具"
+  }
+]
