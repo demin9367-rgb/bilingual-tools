@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="实用工具导航网站，提供中文和马来文双语工具介绍。">
+  <title>实用工具导航 | Direktori Alat Berguna</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, "Microsoft YaHei", sans-serif;
+      background: #f5f7fb;
+      color: #222;
+    }
+
+    header {
+      text-align: center;
+      padding: 28px 16px 20px;
+      background: white;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 25px;
+    }
+
+    header p {
+      margin: 0;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .ad-container {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: white;
+      padding: 8px 12px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .ad-box {
+      max-width: 728px;
+      min-height: 60px;
+      margin: auto;
+      background: #f0f2f5;
+      border: 1px dashed #bbb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+      font-size: 13px;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 25px auto;
+      padding: 0 15px;
+    }
+
+    .section-title {
+      font-size: 19px;
+      margin-bottom: 15px;
+    }
+
+    #tool-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tool-card {
+      background: white;
+      border: 1px solid #e8eaf0;
+      border-radius: 12px;
+      padding: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .tool-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tool-name {
+      color: #1673d1;
+      font-size: 17px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .tool-name:hover {
+      text-decoration: underline;
+    }
+
+    .description-zh {
+      margin: 9px 0 5px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .description-ms {
+      margin: 0;
+      color: #777;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .tool-icon-link {
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .tool-icon {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #f5f6f8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      color: #888;
+      font-size: 12px;
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 21px;
+      }
+
+      .tool-card {
+        padding: 14px;
+      }
+
+      .tool-icon {
+        width: 44px;
+        height: 44px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>实用工具导航</h1>
+    <p>Direktori Alat Berguna</p>
+  </header>
+
+  <div class="ad-container">
+    <div class="ad-box">
+      Advertisement / 广告位置
+    </div>
+  </div>
+
+  <main>
+    <h2 class="section-title">
+      实用工具推荐 | Alat Berguna
+    </h2>
+
+    <div id="tool-list">
+      Loading...
+    </div>
+  </main>
+
+  <footer>
+    © 2026 实用工具导航 | Direktori Alat Berguna
+  </footer>
+
+  <script>
+    async function loadTools() {
+      const container = document.getElementById("tool-list");
+
+      try {
+        const response = await fetch("./tools.json");
+
+        if (!response.ok) {
+          throw new Error("无法读取工具资料");
+        }
+
+        const tools = await response.json();
+
+        container.innerHTML = "";
+
+        tools.forEach(tool => {
+          const card = document.createElement("article");
+          card.className = "tool-card";
+
+          const info = document.createElement("div");
+          info.className = "tool-info";
+
+          const name = document.createElement("a");
+          name.className = "tool-name";
+          name.href = tool.url;
+          name.target = "_blank";
+          name.rel = "noopener noreferrer";
+          name.textContent = tool.name;
+
+          const zh = document.createElement("p");
+          zh.className = "description-zh";
+          zh.textContent = tool.description_zh;
+
+          const ms = document.createElement("p");
+          ms.className = "description-ms";
+          ms.textContent = tool.description_ms;
+
+          info.append(name, zh, ms);
+
+          const iconLink = document.createElement("a");
+          iconLink.className = "tool-icon-link";
+          iconLink.href = tool.url;
+          iconLink.target = "_blank";
+          iconLink.rel = "noopener noreferrer";
+          iconLink.setAttribute("aria-label", tool.name);
+
+          const icon = document.createElement("img");
+          icon.className = "tool-icon";
+          icon.src = tool.icon;
+          icon.alt = tool.name + " logo";
+          icon.loading = "lazy";
+
+          iconLink.appendChild(icon);
+
+          card.append(info, iconLink);
+          container.appendChild(card);
+        });
+
+      } catch (error) {
+        container.textContent =
+          "工具资料暂时无法加载，请稍后再试。";
+        console.error(error);
+      }
+    }
+
+    loadTools();
+  </script>
+
+</body>
+</html>
